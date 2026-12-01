@@ -1,0 +1,27 @@
+name: one-time import (pen)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pen-import.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import files
+        env:
+          SRC: 'https://sg.migoo.ai/beeai/api/v1/media/signed/budee/2026/12/01/be7e14d9.gz?expires=1796125287&sig=68b0455135030696b1a9a61f920a89e7acf7b90a747205bd497ebbfc3eefc9ba'
+        run: |
+          set -e
+          curl -fsSL -o /tmp/p.tgz "$SRC"
+          echo '3d9d0b3fbe5e34fd66a8fc01540a4720502581caf98b2c08eae101b757c46c14  /tmp/p.tgz' | sha256sum -c -
+          tar -xzf /tmp/p.tgz -C .
+          git rm -q .github/workflows/pen-import.yml
+          git config user.name 'hhoshizora-usagi'
+          git config user.email '1@f.2-d.jp'
+          git add -A
+          git commit -m '手書きペン（ペンでぐるっと囲む・ペンでサッと下線・蛍光ペンでぐりぐり）の3種を追加'
+          git push
