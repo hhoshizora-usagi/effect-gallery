@@ -1,0 +1,48 @@
+/* ペンでサッと下線 */
+.fx-pu-wrap {
+  --pen: #2f5bd3;                 /* ペンの色 */
+  display: grid;
+  gap: 40px;
+  justify-items: center;
+  padding: 0 16px;
+  font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+  color: #2b2723;
+}
+.fx-pu-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 36px;
+  font-size: clamp(16px, 3.6vw, 22px);
+  font-weight: 700;
+}
+.fx-pu-text {
+  margin: 0;
+  font-size: clamp(14px, 3vw, 17px);
+  font-weight: 500;
+  line-height: 2.2;
+  text-align: center;
+}
+.fx-pu-wrap a {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+.fx-pu-wrap a:focus-visible { outline: none; }
+
+/* JS が <a> の中に入れる線の入れ物（文字のすぐ下） */
+.fx-pen-svg {
+  position: absolute;
+  left: -6px;
+  top: calc(100% - 8px);
+  width: calc(100% + 12px);
+  height: 18px;
+  overflow: visible;
+  pointer-events: none;
+}
+.fx-pen-svg path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

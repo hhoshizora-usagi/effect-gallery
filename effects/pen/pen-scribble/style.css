@@ -1,0 +1,61 @@
+/* 蛍光ペンでぐりぐり */
+.fx-ps-wrap {
+  --pen: #ffd84d;                 /* 蛍光ペンの色 */
+  display: grid;
+  gap: 34px;
+  justify-items: center;
+  padding: 0 16px;
+  font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+  color: #2b2723;
+}
+.fx-ps-text {
+  margin: 0;
+  font-size: clamp(16px, 3.6vw, 22px);
+  font-weight: 700;
+  line-height: 2;
+  text-align: center;
+}
+.fx-ps-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 26px;
+  font-size: clamp(15px, 3.2vw, 19px);
+  font-weight: 700;
+}
+.fx-ps-tags a {
+  padding: 4px 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 塗る言葉：線を文字のうしろに置くための土台 */
+.fx-ps-wrap a,
+.fx-ps-wrap mark {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  background: none;               /* <mark> の黄色い背景を消す */
+  color: inherit;
+  cursor: pointer;
+}
+.fx-ps-wrap a:focus-visible { outline: none; }
+
+/* JS が入れる線の入れ物（文字のうしろ・少しはみ出す） */
+.fx-pen-svg {
+  position: absolute;
+  z-index: -1;
+  left: -6px;
+  top: 2px;
+  width: calc(100% + 12px);
+  height: calc(100% - 2px);
+  overflow: visible;
+  pointer-events: none;
+}
+.fx-pen-svg path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  mix-blend-mode: multiply;       /* 重なったところが少し濃くなる、ペンらしい色 */
+}

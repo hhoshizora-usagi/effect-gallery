@@ -834,6 +834,7 @@ img, iframe { display: block; max-width: 100%; }
 .cat-click      { --cat-color: var(--orange); }
 .cat-card       { --cat-color: var(--purple); }
 .cat-page       { --cat-color: var(--red); }
+.cat-pen        { --cat-color: #ffa987; }
 
 /* 「動きを減らす」設定の人には、ギャラリーの飾りの動きだけ止める（見本の中身はそのまま） */
 @media (prefers-reduced-motion: reduce) {

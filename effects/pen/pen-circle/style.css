@@ -1,0 +1,38 @@
+/* ペンでぐるっと囲む */
+.fx-pc-wrap { display: grid; gap: 44px; }
+.fx-pc {
+  --pen: #e4572e;                 /* ペンの色 */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 40px;
+  font: 700 clamp(16px, 3.6vw, 22px)/1.4 "Zen Kaku Gothic New", system-ui, sans-serif;
+}
+.fx-pc a {
+  position: relative;
+  padding: 6px 4px;
+  color: #4a433c;
+  text-decoration: none;
+  transition: color .15s;
+}
+.fx-pc a:hover,
+.fx-pc a:focus-visible,
+.fx-pc a.is-current { color: #1f1b17; }
+.fx-pc a:focus-visible { outline: none; }
+
+/* JS が <a> の中に入れる線の入れ物（文字より少し大きめ） */
+.fx-pen-svg {
+  position: absolute;
+  left: -16px;
+  top: -11px;
+  width: calc(100% + 32px);
+  height: calc(100% + 22px);
+  overflow: visible;
+  pointer-events: none;
+}
+.fx-pen-svg path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
